@@ -24,11 +24,11 @@ All executables are bundler binstubs in `bin/`; prefer them over `bundle exec`.
 ### Testing against multiple Rails versions
 
 Cross-version testing uses Appraisal. Version-specific lockfiles live in `gemfiles/`
-(`rails_7.2`, `rails_8.0`, `rails_8.1`), generated from `Appraisals`.
+(`rails_8.1`), generated from `Appraisals`.
 
 - `bin/appraisal install` — regenerate the `gemfiles/*.gemfile` after editing `Appraisals`.
 - `bin/appraisal rails_8.1 rspec` — run the suite against one Rails version.
-- `BUNDLE_GEMFILE=gemfiles/rails_8.0.gemfile bin/rspec` — same, as CI does it.
+- `BUNDLE_GEMFILE=gemfiles/rails_8.1.gemfile bin/rspec` — same, as CI does it.
 
 CI (`.github/workflows/ci.yml`) matrices Ruby `3.2`–`4.0` × Rails `7.2`/`8.0`/`8.1`, plus a RuboCop
 job. Coverage is published to Qlty (`qltysh/qlty-action`), not Code Climate despite the README badges.
