@@ -23,8 +23,10 @@ module Draper
 
   class << self
 
+    # Not memoized: a non-main Ractor cannot write a class-level instance
+    # variable, and reading the constant costs nothing.
     def default_controller
-      @default_controller ||= ApplicationController
+      @default_controller || ApplicationController
     end
 
     def default_controller=(controller) # rubocop:disable Style/TrivialAccessors

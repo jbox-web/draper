@@ -26,8 +26,10 @@ module Draper
       build_strategy.call
     end
 
+    # Not memoized: a non-main Ractor cannot write a class-level instance
+    # variable. The default is built once, below, and shared.
     def build_strategy
-      @build_strategy ||= Draper::ViewContext::BuildStrategy.new(:full)
+      @build_strategy || DEFAULT_BUILD_STRATEGY
     end
 
     # Returns the current controller.
@@ -46,6 +48,12 @@ module Draper
     def clear!
       RequestStore.store.delete :current_controller
       RequestStore.store.delete :current_view_context
+    end
+
+    # The strategy in use until another one is set. Frozen all the way down so
+    # that every Ractor can read it; JRuby and TruffleRuby have no Ractor.
+    DEFAULT_BUILD_STRATEGY = Draper::ViewContext::BuildStrategy::Full.new.then do |strategy|
+      defined?(Ractor) ? Ractor.make_shareable(strategy) : strategy.freeze
     end
 
   end
