@@ -14,7 +14,6 @@ end
 
 # Load simplecov
 require 'simplecov'
-require 'simplecov_json_formatter'
 
 # Start SimpleCov
 SimpleCov.start do
