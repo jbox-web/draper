@@ -32,4 +32,10 @@ RSpec.describe 'Ractor compatibility', if: ractor_value do # rubocop:disable RSp
 
     expect(strategy).to eq('Draper::ViewContext::BuildStrategy::Full')
   end
+
+  it 'reads the version inside a non-main Ractor' do
+    version = Ractor.new { Draper::VERSION::STRING }.value
+
+    expect(version).to match(/\A\d+\.\d+\.\d+/)
+  end
 end
